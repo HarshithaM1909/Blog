@@ -53,6 +53,13 @@
                 --bs-border-color: var(--border);
                 --bs-tertiary-bg: #1f2230;
                 --bs-secondary-bg: #1f2230;
+                --bs-secondary-color: var(--text-muted);
+                --bs-secondary-color-rgb: 154, 157, 179;
+                --bs-tertiary-color: var(--text-muted);
+                --bs-tertiary-color-rgb: 154, 157, 179;
+                --bs-emphasis-color: var(--text);
+                --bs-emphasis-color-rgb: 233, 233, 242;
+                --bs-heading-color: var(--text);
             }
             .btn-outline-secondary { --bs-btn-color: var(--text-muted); --bs-btn-border-color: var(--border); }
         }
@@ -118,6 +125,7 @@
             border: 1px solid var(--border);
             border-radius: var(--radius);
             box-shadow: var(--shadow);
+            overflow: hidden;
         }
         .post-card {
             transition: box-shadow .15s ease, transform .15s ease;
@@ -175,6 +183,8 @@
             color: var(--text-muted);
             line-height: 1;
             text-decoration: none;
+            padding: .55rem;
+            margin: -.55rem;
         }
         .like-btn.liked {
             color: #ec4a63;
@@ -212,21 +222,47 @@
         .post-body img {
             max-width: 100%;
         }
-        .post-media-thumb, .post-media-hero {
+        .post-media-thumb {
             width: 100%;
-            text-align: center;
-        }
-        .post-media-thumb img, .post-media-hero img {
-            object-fit: contain;
-            border-radius: 0;
+            aspect-ratio: 8 / 5; /* half the length of the previous 4:5 crop, same width */
+            overflow: hidden;
+            display: block;
         }
         .post-media-thumb img {
-            max-width: min(100%, 380px);
-            max-height: 320px;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .post-media-hero {
+            width: 100%;
+            /* 130px = sticky .site-nav (57px) + container top padding + card header row above the image;
+               halved so the image renders at half its previous length, full width */
+            height: calc((100vh - 130px) / 2);
+            overflow: hidden;
         }
         .post-media-hero img {
-            max-width: min(100%, 480px);
-            max-height: 450px;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .feed-col {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 576px) {
+            .btn-sm {
+                --bs-btn-padding-y: .45rem;
+                --bs-btn-padding-x: .9rem;
+            }
+            .tag-badge {
+                padding-top: .4rem;
+                padding-bottom: .4rem;
+            }
         }
 
         .empty-state {
