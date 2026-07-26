@@ -1,0 +1,14 @@
+{% extends 'main/base.html' %}
+{% block title %} {% if post %}Edit Post{% else %}Write{% endif %} &middot; Inkwell {% endblock %}
+{% load crispy_forms_tags %}
+{% block content %}
+    <div class="card mx-auto" style="max-width: 720px;">
+        <div class="card-body p-4">
+            <h4 class="mb-4">{% if post %}Edit Post{% else %}Write a New Post{% endif %}</h4>
+            <form method="post" enctype="multipart/form-data">
+                {% csrf_token %} {{form | crispy}}
+                <button type="submit" class="btn btn-primary">{% if post %}Update{% else %}Publish{% endif %}</button>
+            </form>
+        </div>
+    </div>
+{% endblock content %}

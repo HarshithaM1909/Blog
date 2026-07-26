@@ -1,0 +1,10 @@
+{% extends 'main/base.html' %}
+{% block title %} Page Not Found &middot; Inkwell {% endblock title %}
+{% block content %}
+<div class="empty-state">
+    <i class="bi bi-signpost-split d-block mb-3"></i>
+    <h2>404</h2>
+    <p>The page you're looking for doesn't exist.</p>
+    <a href="{% url 'home' %}" class="btn btn-primary mt-2">Go home</a>
+</div>
+{% endblock content %}

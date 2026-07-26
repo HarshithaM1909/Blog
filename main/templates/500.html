@@ -1,0 +1,10 @@
+{% extends 'main/base.html' %}
+{% block title %} Server Error &middot; Inkwell {% endblock title %}
+{% block content %}
+<div class="empty-state">
+    <i class="bi bi-exclamation-triangle d-block mb-3"></i>
+    <h2>500</h2>
+    <p>Something went wrong on our end. Please try again shortly.</p>
+    <a href="{% url 'home' %}" class="btn btn-primary mt-2">Go home</a>
+</div>
+{% endblock content %}

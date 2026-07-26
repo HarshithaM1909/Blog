@@ -1,0 +1,10 @@
+<form action="{% url 'toggle_like' post.id %}"
+      method="post"
+      hx-post="{% url 'toggle_like' post.id %}"
+      hx-target="#like-inner-{{ post.id }}"
+      hx-swap="outerHTML"
+      hx-disabled-elt="find button"
+      class="d-inline-flex align-items-center gap-1 m-0">
+    {% csrf_token %}
+    {% include 'main/partials/like_button_inner.html' with post=post liked=liked like_count=like_count %}
+</form>

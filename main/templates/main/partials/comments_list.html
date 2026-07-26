@@ -1,0 +1,17 @@
+<h5 class="mt-4 mb-3">Comments <span class="text-muted">({{ comments|length }})</span></h5>
+<div id="comments-list">
+    {% for comment in comments %}
+        <div class="card mt-2 comment-card">
+            <div class="card-body py-2">
+                <div class="byline mb-1">
+                    <span class="avatar avatar-sm">{{ comment.author.username|slice:':1'|upper }}</span>
+                    <strong>{{ comment.author.username }}</strong>
+                </div>
+                <p class="mb-1">{{ comment.content }}</p>
+                <small class="text-muted">{{ comment.created_at }}</small>
+            </div>
+        </div>
+    {% empty %}
+        <p id="no-comments" class="text-muted">No comments yet. Start the conversation.</p>
+    {% endfor %}
+</div>

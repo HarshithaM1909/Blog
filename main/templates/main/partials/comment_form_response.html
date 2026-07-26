@@ -1,0 +1,8 @@
+{% load crispy_forms_tags %}
+<div id="comment-form-wrapper">
+    {{ form|crispy }}
+    <button type="submit" class="btn btn-primary mt-2">Comment</button>
+</div>
+<div id="comments-list-wrapper" hx-swap-oob="true">
+    {% include 'main/partials/comments_list.html' %}
+</div>

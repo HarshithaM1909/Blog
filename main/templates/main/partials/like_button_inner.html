@@ -1,0 +1,12 @@
+<span id="like-inner-{{ post.id }}" class="d-inline-flex align-items-center gap-1">
+    <button type="submit"
+            class="like-btn btn btn-link p-0 border-0 {% if liked %}liked{% endif %}"
+            aria-label="{% if liked %}Unlike{% else %}Like{% endif %}">
+        {% if liked %}
+            <i class="bi bi-heart-fill"></i>
+        {% else %}
+            <i class="bi bi-heart"></i>
+        {% endif %}
+    </button>
+    <span class="like-count small text-muted">{{ like_count }}</span>
+</span>
