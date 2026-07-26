@@ -69,7 +69,7 @@ class ViewTests(TestCase):
         self.assertNotContains(response, 'Cooking basics')
 
     def test_category_filter(self):
-        other_category = Category.objects.create(name='Food')
+        other_category, _ = Category.objects.get_or_create(name='Food')
         Post.objects.create(author=self.owner, title='Cooking basics', description='How to boil an egg', category=other_category)
         self.client.login(username='owner', password='pass12345')
         response = self.client.get(reverse('home'), {'category': self.category.id})
